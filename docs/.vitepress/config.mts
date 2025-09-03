@@ -4,7 +4,7 @@ import path from 'path'
 import fs from 'fs'
 
 function generateSidebarConfig() {
-  const items:any = []
+  const items: any = []
   const srcPath = path.join(__dirname, '../../src')
   fs.readdirSync(srcPath).forEach(component => {
     const stat = fs.statSync(path.join(srcPath, component))
@@ -20,6 +20,7 @@ const items = generateSidebarConfig()
 export default defineConfig({
   title: '公共组件库',
   description: '基于antd封住的公共组件库',
+  outDir: '../dist-docs',
   srcDir: '../src',
   themeConfig: {
     nav: [
