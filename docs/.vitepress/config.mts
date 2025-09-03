@@ -24,7 +24,8 @@ export default defineConfig({
   srcDir: '../src',
   themeConfig: {
     nav: [
-      { text: '组件', link: items[0].link }
+      { text: '首页', link: '/' },
+      { text: '组件', link: items[0].link },
     ],
     sidebar: [
       {
