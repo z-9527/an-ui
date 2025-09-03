@@ -1,0 +1,42 @@
+import { defineConfig } from 'vitepress'
+import { vitepressDemoPlugin } from 'vitepress-demo-plugin';
+import path from 'path'
+import fs from 'fs'
+
+function generateSidebarConfig() {
+  const items:any = []
+  const srcPath = path.join(__dirname, '../../src')
+  fs.readdirSync(srcPath).forEach(component => {
+    const stat = fs.statSync(path.join(srcPath, component))
+    if (stat.isDirectory() && fs.existsSync(path.join(srcPath, component, 'demo', 'index.md'))) {
+      items.push({ text: component, link: `/${component}/demo/` })
+    }
+  })
+  return items
+}
+
+const items = generateSidebarConfig()
+
+export default defineConfig({
+  title: '公共组件库',
+  description: '基于antd封住的公共组件库',
+  srcDir: '../src',
+  themeConfig: {
+    nav: [
+      { text: '组件', link: items[0].link }
+    ],
+    sidebar: [
+      {
+        text: 'Components',
+        collapsed: false,
+        items: items
+      }
+    ]
+  },
+  markdown: {
+    config(md) {
+      md.use(vitepressDemoPlugin);
+    },
+  },
+
+})
