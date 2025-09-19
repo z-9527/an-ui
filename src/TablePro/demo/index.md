@@ -67,7 +67,7 @@
     </tr>
     <tr>
       <td>cacheKey</td>
-      <td>列操作缓存key</td>
+      <td>列操作缓存key，存放到localStorage中</td>
       <td><code>string</code></td>
       <td></td>
     </tr>
@@ -86,7 +86,7 @@
     <tr>
       <td>request</td>
       <td>获取dataSource的方法，内部自动处理分页和loading</td>
-      <td><code>(params?: RequestParams) =&gt; Promise&#60;{ data: any[]; count: number } &#124; any[]&#62;</code></td>
+      <td><code>(params?: RequestParams) =&gt; Promise&#60;{ data: any[]; total: number } &#124; any[]&#62;</code></td>
       <td></td>
     </tr>
   </tbody>
