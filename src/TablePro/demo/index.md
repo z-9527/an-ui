@@ -1,6 +1,6 @@
 # 高级表格
 
-基于antd5的Table组件封装，在此基础上提供了以下功能：
+基于[AntdTable](https://ant-design.antgroup.com/components/table-cn#table)组件封装，在此基础上提供了以下功能：
 
 - 内置后端分页逻辑
 - 新增表格操作功能

@@ -49,6 +49,7 @@ export default function Demo() {
       title: "操作",
       dataIndex: "action",
       width: 130,
+      fixed: "right",
       render: () => (
         <Space split={<Divider type="vertical" />}>
           <Button style={{ padding: 0 }} type="link">
@@ -67,12 +68,10 @@ export default function Demo() {
       <TablePro
         title={"表格标题"}
         columns={columns}
-        request={(param) =>
-          services.getTableList(param).then((res) => {
-            console.log("res: ", res);
-            return res;
-          })
-        }
+        request={(param) => {
+          console.log("param: ", param);
+          return services.getTableList(param);
+        }}
       />
     </div>
   );

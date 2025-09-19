@@ -8,6 +8,7 @@ export type TableColumnProType<T> = Omit<TableColumnType<T>, "ellipsis"> & {
 };
 
 export type RequestParams = {
+  current?: number;
   begin?: number;
   length?: number;
   filters?: any;
@@ -26,6 +27,6 @@ export interface TableProProps<RecordType>
   emptyColumnValue?: React.ReactNode;
   toolBarRender?: () => React.ReactNode;
   request?: (
-    params?: RequestParams
+    params?: RequestParams,
   ) => Promise<{ data: any[]; count: number } | any[]>;
 }

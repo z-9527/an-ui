@@ -40,7 +40,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
   } = props;
   const [_loading, setLoading] = useState<TableProps<T>["loading"]>(false);
   const [_dataSource, setDataSource] = useState<TableProps<T>["dataSource"]>(
-    []
+    [],
   );
   const [_size, setSize] = useState<TableProps<T>["size"]>("large");
   const [page, setPage] = useState<TablePaginationConfig>({
@@ -51,7 +51,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
   const [filters, setFilters] = useState();
   const [sorter, setSorter] = useState();
   const [tableColumns, setTableColumns] = useState<TableProps<T>["columns"]>(
-    []
+    [],
   );
 
   useEffect(() => {
@@ -133,7 +133,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
           dayjs(v).format(
             typeof column.date === "string"
               ? column.date
-              : "YYYY-MM-DD HH:mm:ss"
+              : "YYYY-MM-DD HH:mm:ss",
           );
         return (
           <Tooltip placement="topLeft" title={time}>
@@ -180,7 +180,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
   function queryList(
     pagination: TablePaginationConfig = page,
     f = filters,
-    s = sorter
+    s = sorter,
   ) {
     if (typeof request !== "function") {
       return;
@@ -188,6 +188,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
     const { current, pageSize } = pagination;
     const begin = (current - 1) * pageSize;
     const param = {
+      current,
       begin,
       length: pageSize,
       filter: f,
@@ -216,7 +217,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
     pagination: TablePaginationConfig,
     filters: any,
     sorter: any,
-    extra: any
+    extra: any,
   ) {
     setPage(pagination);
     setFilters(filters);
