@@ -1,0 +1,102 @@
+import { Button, Col, Form, Row } from "antd";
+import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
+import classnames from "classnames";
+import FormField from "../form-field";
+
+export default function Repeat(props: any) {
+  const {
+    className,
+    style,
+    label,
+    name,
+    required,
+    rules: rulesProps = [],
+    title,
+    gutter,
+    fieldArray,
+    childrenCols = { span: 6 },
+    formExtra,
+    initialValue,
+    maxLength = Infinity,
+    minLength = -Infinity,
+  } = props;
+  const rules = required
+    ? [
+        {
+          validator: (rule, value: any[]) => {
+            if (required && (!value || value.length === 0)) {
+              return Promise.reject(new Error((label || name) + "不能为空"));
+            }
+            return Promise.resolve();
+          },
+        },
+        ...rulesProps,
+      ]
+    : rulesProps;
+
+  return (
+    <div className={classnames("form-repeat", className)} style={style}>
+      <Form.List name={name} rules={rules} initialValue={initialValue}>
+        {(fields, { add, remove }, { errors }) => (
+          <>
+            {fields.map(({ key, name, ...restField }, i) => (
+              <div key={key} className="form-repeat-item">
+                <div className="form-repeat-item-header">
+                  {title && (
+                    <div className="form-repeat-item-title">
+                      {typeof title === "function"
+                        ? title(i)
+                        : `${title} ${i + 1}`}
+                    </div>
+                  )}
+                </div>
+                <Row gutter={gutter}>
+                  {fieldArray?.map?.((item) => {
+                    const pathName = Array.isArray(name)
+                      ? name.concat(item.name)
+                      : [name].concat(item.name);
+                    return (
+                      <FormField
+                        cols={childrenCols}
+                        formExtra={formExtra}
+                        {...restField}
+                        {...item}
+                        key={pathName}
+                        name={pathName}
+                      />
+                    );
+                  })}
+                  {fields.length > minLength && (
+                    <Col>
+                      <Form.Item className="form-repeat-item-action">
+                        <Button
+                          type="link"
+                          onClick={() => remove(name)}
+                          size="small"
+                          icon={<DeleteOutlined style={{ fontSize: 18 }} />}
+                        />
+                      </Form.Item>
+                    </Col>
+                  )}
+                </Row>
+              </div>
+            ))}
+            <Form.Item>
+              {fields.length < maxLength && (
+                <Button
+                  type="dashed"
+                  onClick={() => add()}
+                  block
+                  icon={<PlusOutlined />}
+                >
+                  新增
+                </Button>
+              )}
+              <Form.ErrorList errors={errors} />
+            </Form.Item>
+          </>
+        )}
+      </Form.List>
+    </div>
+  );
+}
