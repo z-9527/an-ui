@@ -29,7 +29,6 @@ export interface FormProProps extends FormProps {
 
 export type FormFieldConfig = Omit<FormItemProps, "required"> & {
   cols?: ColProps;
-  key?: React.Key; // 这个key主要是为了group、custom类型提供的，其它类型以name作为key
   fieldComponents?: Record<string, React.FC>;
   gutter?: RowProps["gutter"];
   hide?: boolean | ((values: any, formExtra: any) => boolean); // 是否隐藏（不渲染）

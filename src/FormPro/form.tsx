@@ -27,10 +27,10 @@ export default function FormPro(props: FormProProps) {
       {...rest}
     >
       <Row gutter={gutter}>
-        {fieldsConfig?.map?.((field) => (
+        {fieldsConfig?.map?.((field, index) => (
           <FormField
             {...field}
-            key={`${field.name || field.key}`}
+            key={`${field.name || field.key} ${index}`}
             formExtra={formExtra}
             fieldComponents={fieldComponents}
             cols={field.cols ?? cols}
