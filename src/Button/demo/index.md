@@ -2,7 +2,7 @@
 
 按钮用于开始一个即时操作。
 
-## 演示
+## 代码演示
 
 <demo  title="混合语法 DEMO" react="./basic.tsx" />
 
@@ -12,7 +12,7 @@
 <table tabindex="0">
   <thead>
     <tr>
-      <th>属性</th>
+      <th>参数</th>
       <th>说明</th>
       <th>类型</th>
       <th>默认值</th>

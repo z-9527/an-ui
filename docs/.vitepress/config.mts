@@ -33,7 +33,11 @@ export default defineConfig({
         collapsed: false,
         items: items
       }
-    ]
+    ],
+     outline: {
+      level: [2, 3], // 指定大纲显示的标题层级范围，从 h2 到 h3
+      label: ' ' // 自定义大纲标题
+    }
   },
   markdown: {
     config(md) {
