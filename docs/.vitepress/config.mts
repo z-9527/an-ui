@@ -8,8 +8,8 @@ function generateSidebarConfig() {
   const srcPath = path.join(__dirname, '../../src')
   fs.readdirSync(srcPath).forEach(component => {
     const stat = fs.statSync(path.join(srcPath, component))
-    if (stat.isDirectory() && fs.existsSync(path.join(srcPath, component, 'demo', 'index.md'))) {
-      items.push({ text: component, link: `/${component}/demo/` })
+    if (stat.isDirectory() && fs.existsSync(path.join(srcPath, component, '_demo', 'index.md'))) {
+      items.push({ text: component, link: `/${component}/_demo/` })
     }
   })
   return items
