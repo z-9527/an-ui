@@ -6,10 +6,15 @@ import React, {
   useMemo,
 } from "react";
 import classnames from "classnames";
-import { Table, Space, Tooltip } from "antd";
-import type { TableProps, TablePaginationConfig } from "antd";
+import { Table, Tooltip } from "antd";
+import type { TableProps } from "antd";
 import Setting from "./setting";
-import { TableProProps, TableColumnProType } from "./interface";
+import {
+  TableProProps,
+  TableColumnProType,
+  TableParams,
+  TableProRef,
+} from "./interface";
 import { cloneDeep, get } from "lodash-es";
 import { InfoCircleOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -17,7 +22,10 @@ import "./index.less";
 
 const DEFAULT_PAGESIZE = 10;
 
-function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
+function TablePro<T extends object = any>(
+  props: TableProProps<T>,
+  ref: React.Ref<TableProRef>,
+) {
   const {
     className,
     style,
@@ -43,16 +51,16 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
     [],
   );
   const [_size, setSize] = useState<TableProps<T>["size"]>("large");
-  const [page, setPage] = useState<TablePaginationConfig>({
-    total: 0,
-    pageSize: props.pagination?.pageSize || DEFAULT_PAGESIZE,
-    current: 1,
-  });
-  const [filters, setFilters] = useState();
-  const [sorter, setSorter] = useState();
   const [tableColumns, setTableColumns] = useState<TableProps<T>["columns"]>(
     [],
   );
+  const [tableParams, setTableParams] = useState<TableParams>({
+    pagination: {
+      total: 0,
+      current: 1,
+      pageSize: props.pagination?.pageSize || DEFAULT_PAGESIZE,
+    },
+  });
 
   useEffect(() => {
     if (typeof loading === "boolean") {
@@ -177,35 +185,46 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
     };
   }
 
-  function queryList(
-    pagination: TablePaginationConfig = page,
-    f = filters,
-    s = sorter,
-  ) {
+  function queryList({
+    pagination,
+    filters,
+    sorter,
+  }: TableParams = tableParams) {
     if (typeof request !== "function") {
       return;
     }
-    const { current, pageSize } = pagination;
-    const begin = (current - 1) * pageSize;
-    const param = {
-      current,
-      begin,
-      length: pageSize,
-      filter: f,
-      sorter: s,
-    };
-    setPage(pagination);
+    setTableParams({ pagination, filters, sorter });
     setLoading(true);
-    request(param)
+    request(
+      {
+        current: pagination?.current,
+        pageSize: pagination?.pageSize,
+        begin: (pagination?.current - 1) * pagination?.pageSize,
+      },
+      filters,
+      sorter,
+    )
       .then((res) => {
         if (frontPagination) {
           const arr = Array.isArray(res) ? res : [];
           setDataSource(arr);
-          setPage((pre) => ({ ...pre, total: arr.length }));
+          setTableParams((pre) => ({
+            ...pre,
+            pagination: {
+              ...pre.pagination,
+              total: arr.length,
+            },
+          }));
         } else {
           const arr = Array.isArray(res?.data) ? res.data : [];
           setDataSource(arr);
-          setPage((pre) => ({ ...pre, total: res?.count }));
+          setTableParams((pre) => ({
+            ...pre,
+            pagination: {
+              ...pre.pagination,
+              total: res?.total,
+            },
+          }));
         }
       })
       .finally(() => {
@@ -214,21 +233,21 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
   }
 
   function onTableChange(
-    pagination: TablePaginationConfig,
-    filters: any,
-    sorter: any,
+    pagination: TableParams["pagination"],
+    filters: TableParams["filters"],
+    sorter: TableParams["sorter"],
     extra: any,
   ) {
-    setPage(pagination);
-    setFilters(filters);
-    setSorter(sorter);
     if (!frontPagination) {
-      queryList(pagination, filters, sorter);
+      queryList({ pagination, filters, sorter });
     }
     onChange?.(pagination, filters, sorter, extra);
   }
   function reload() {
-    queryList({ ...page, current: 1 });
+    queryList({
+      ...tableParams,
+      pagination: { ...tableParams.pagination, current: 1 },
+    });
   }
   function refresh() {
     queryList();
@@ -245,7 +264,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
           <div className="table-title">{title}</div>
         </div>
         <div className="table-pro-list-toolbar-right">
-          <Space>{toolBarRender?.()}</Space>
+          <div>{toolBarRender?.()}</div>
           {showSetting && (
             <Setting
               onRefresh={refresh}
@@ -273,7 +292,7 @@ function TablePro<T extends object = any>(props: TableProProps<T>, ref) {
                 showTotal: (t) => `共 ${t || 0} 条`,
                 showQuickJumper: true,
                 ...pagination,
-                ...page,
+                ...tableParams.pagination,
               }
         }
         onChange={onTableChange}

@@ -1,15 +1,14 @@
 import request from "../../_utils/request";
 import Mock from "mockjs";
 
-
 export function getTableList(params: any): any {
-  const { begin = 0, length = 10 } = params || {};
+  const { begin = 0, pageSize = 10 } = params || {};
   return request.post(
     "https://jsonplaceholder.typicode.com/posts",
     Mock.mock({
       success: true,
       data: {
-        [`data|${length}`]: [
+        [`data|${pageSize}`]: [
           {
             test: Number(begin),
             title: "@ctitle",
@@ -28,10 +27,10 @@ export function getTableList(params: any): any {
               name: "@cname",
               age: "@integer(18, 60)",
               address: "@county(true)",
-            }
+            },
           },
         ],
-        count: 100,
+        total: 100,
       },
     }),
   );

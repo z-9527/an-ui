@@ -1,8 +1,11 @@
 import { Button, Divider, Space } from "antd";
 import TablePro, { TableProProps } from "../index";
 import * as services from "./services";
+import { useRef } from "react";
+import { TableProRef } from "../interface";
 
 export default function Demo() {
+  const tableRef = useRef<TableProRef>(null);
   const columns: TableProProps<any>["columns"] = [
     {
       title: "序号",
@@ -66,8 +69,17 @@ export default function Demo() {
   return (
     <div>
       <TablePro
+        ref={tableRef}
         title={"表格标题"}
         columns={columns}
+        toolBarRender={() => (
+          <Space>
+            <Button type="primary" onClick={() => tableRef?.current?.refresh()}>
+              refresh
+            </Button>
+            <Button onClick={() => tableRef?.current?.reload()}>reload</Button>
+          </Space>
+        )}
         request={(param) => {
           console.log("param: ", param);
           return services.getTableList(param);
