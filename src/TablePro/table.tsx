@@ -239,8 +239,9 @@ function TablePro<T extends object = any>(
     extra: any,
   ) {
     if (!frontPagination) {
-      queryList({ pagination, filters, sorter });
+      return queryList({ pagination, filters, sorter });
     }
+    setTableParams({ pagination, filters, sorter });
     onChange?.(pagination, filters, sorter, extra);
   }
   function reload() {
