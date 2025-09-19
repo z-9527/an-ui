@@ -2,8 +2,7 @@ import { Button, Divider, Space } from "antd";
 import TablePro, { TableProProps } from "../index";
 import * as services from "./services";
 
-
-export default () => {
+export default function Demo() {
   const columns: TableProProps<any>["columns"] = [
     {
       title: "序号",
@@ -63,10 +62,18 @@ export default () => {
     },
   ];
 
-  return <div>
-   <TablePro  title={"表格标题"} columns={columns}  request={(param) => services.getTableList(param).then(res=>{
-    console.log('res: ', res);
-    return res
-   })}/>
-  </div>
+  return (
+    <div>
+      <TablePro
+        title={"表格标题"}
+        columns={columns}
+        request={(param) =>
+          services.getTableList(param).then((res) => {
+            console.log("res: ", res);
+            return res;
+          })
+        }
+      />
+    </div>
+  );
 }

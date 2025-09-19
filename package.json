@@ -13,19 +13,39 @@
     "prepublishOnly": "father doctor && npm run build",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "lint": "eslint src",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.(js|ts|tsx|jsx)": "eslint --fix"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
     "antd": "^5.27.4",
     "axios": "^1.12.2",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react": "^7.37.5",
     "father": "^4.6.3",
+    "husky": "^9.1.7",
     "less": "^4.4.1",
+    "lint-staged": "^15.5.2",
     "mockjs": "^1.1.0",
+    "prettier": "^3.6.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "vitepress": "^1.6.4",
