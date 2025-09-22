@@ -60,8 +60,12 @@
 ### 基础用法
 <demo  title="基础用法" react="./basic.tsx" />
 
-### 分组用法
-<demo  title="分组用法" react="./group.tsx"  :reactFiles="['./group.tsx', './group.less']" description="group有两种使用场景，ui分组和字段分组，group配置name时，会自动生成属性名包裹子字段" />
+### 表单分组
+<demo  title="表单分组" react="./group.tsx"  :reactFiles="['./group.tsx', './group.less']" description="group有两种使用场景，ui分组和字段分组，group配置name时，会自动生成属性名包裹子字段" />
+
+
+### 动态表单
+<demo  title="动态表单" react="./repeat.tsx"  :reactFiles="['./repeat.tsx', './repeat.less']" description="repeat用于动态生成一组相同的表单项，支持增删操作。样式可自己定制" />
 
 ## API
 

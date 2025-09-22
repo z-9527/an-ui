@@ -54,7 +54,7 @@ export default function Repeat(props: any) {
                     </div>
                   )}
                 </div>
-                <Row gutter={gutter}>
+                <Row gutter={gutter} className="form-repeat-item-rows">
                   {children?.map?.((item) => {
                     const pathName = Array.isArray(name)
                       ? name.concat(item.name)

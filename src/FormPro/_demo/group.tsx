@@ -19,7 +19,7 @@ export default function Demo() {
       type: "group",
       title: "用户信息",
       cols: { span: 24 },
-      name: "userInfo",
+      name: "userInfo", // 传name，会生成{userInfo:{userName:'', userPhone:''}}结构
       children: [
         { type: "input", label: "姓名", name: "userName", required: true },
         { type: "input", label: "电话", name: "userPhone" },
