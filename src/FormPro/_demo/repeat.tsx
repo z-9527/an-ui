@@ -38,7 +38,7 @@ export default function Demo() {
       type: "repeat",
       cols: { span: 24 },
       name: "company",
-      childrenCols: { span: 12 },
+      addButtonProps: { children: "添加公司信息" },
       children: [
         {
           type: "input",

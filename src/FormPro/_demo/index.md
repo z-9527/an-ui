@@ -217,6 +217,12 @@
       <td><code>number</code></td>
       <td></td>
     </tr>
+    <tr>
+      <td>addButtonProps</td>
+      <td>repeat新增按钮配置</td>
+      <td><code>ButtonProps</code></td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 

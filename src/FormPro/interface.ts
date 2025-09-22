@@ -7,6 +7,7 @@ import type {
   InputNumberProps,
   SwitchProps,
   ColorPickerProps,
+  ButtonProps,
 } from "antd";
 import { SelectProps } from "./select";
 import { CascaderProps } from "./cascader";
@@ -132,5 +133,6 @@ export type FormFieldConfig = Omit<FormItemProps, "required" | "children"> & {
         title?: React.ReactNode | ((index: number) => React.ReactNode);
         maxLength?: number; // 最大重复数量，数量超过后隐藏新增按钮
         minLength?: number; // 最小重复数量，数量小于后隐藏删除按钮
+        addButtonProps?: ButtonProps; // 新增按钮配置
       }
   );

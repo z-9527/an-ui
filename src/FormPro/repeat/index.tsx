@@ -17,6 +17,7 @@ export default function Repeat(props: any) {
     childrenCols = { span: 6 },
     formExtra,
     initialValue,
+    addButtonProps,
     maxLength = Infinity,
     minLength = -Infinity,
   } = props;
@@ -92,8 +93,9 @@ export default function Repeat(props: any) {
                   onClick={() => add()}
                   block
                   icon={<PlusOutlined />}
+                  {...addButtonProps}
                 >
-                  新增
+                  {addButtonProps?.children || "新增"}
                 </Button>
               )}
               <Form.ErrorList errors={errors} />
