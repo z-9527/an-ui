@@ -13,7 +13,7 @@ export default function Repeat(props: any) {
     rules: rulesProps = [],
     title,
     gutter,
-    fieldArray,
+    fieldsConfig,
     childrenCols = { span: 6 },
     formExtra,
     initialValue,
@@ -34,6 +34,10 @@ export default function Repeat(props: any) {
       ]
     : rulesProps;
 
+  if (!Array.isArray(fieldsConfig)) {
+    return null;
+  }
+
   return (
     <div className={classnames("form-repeat", className)} style={style}>
       <Form.List name={name} rules={rules} initialValue={initialValue}>
@@ -51,7 +55,7 @@ export default function Repeat(props: any) {
                   )}
                 </div>
                 <Row gutter={gutter}>
-                  {fieldArray?.map?.((item) => {
+                  {fieldsConfig?.map?.((item) => {
                     const pathName = Array.isArray(name)
                       ? name.concat(item.name)
                       : [name].concat(item.name);

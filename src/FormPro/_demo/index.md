@@ -181,14 +181,8 @@
       <td></td>
     </tr>
     <tr>
-      <td>fieldGroup</td>
-      <td>group的表单项配置</td>
-      <td><code>FormFieldConfig[]</code></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>fieldArray</td>
-      <td>repeat的表单项配置</td>
+      <td>fieldsConfig</td>
+      <td>group或repeat的表单项配置</td>
       <td><code>FormFieldConfig[]</code></td>
       <td></td>
     </tr>
@@ -202,7 +196,7 @@
       <td>childrenCols</td>
       <td>group或repeat类型的子项列属性</td>
       <td><code>ColProps</code></td>
-      <td></td>
+      <td>FormPro的Cols</td>
     </tr>
     <tr>
       <td>maxLength</td>

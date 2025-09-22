@@ -35,6 +35,7 @@ export type FormFieldConfig = Omit<FormItemProps, "required"> & {
   readonly?: boolean | ((values: any, formExtra: any) => boolean); // 是否只读
   disabled?: boolean | ((values: any, formExtra: any) => boolean); // 是否禁用
   required?: boolean | ((values: any, formExtra: any) => boolean); // 是否必填
+  fieldsConfig?: FormFieldConfig[]; // 子表单配置
 } & (
     | {
         type?: "input" | "search";
@@ -121,13 +122,11 @@ export type FormFieldConfig = Omit<FormItemProps, "required"> & {
     | { type: "custom"; templateOptions?: { children?: React.ReactNode } }
     | {
         type: "group";
-        fieldGroup: FormFieldConfig[];
         title?: React.ReactNode;
         childrenCols?: ColProps;
       }
     | {
         type: "repeat";
-        fieldArray: FormFieldConfig[];
         childrenCols?: ColProps;
         title?: React.ReactNode | ((index: number) => React.ReactNode);
         maxLength?: number; // 最大重复数量，数量超过后隐藏新增按钮

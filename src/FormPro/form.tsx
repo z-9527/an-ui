@@ -34,6 +34,9 @@ export default function FormPro(props: FormProProps) {
             formExtra={formExtra}
             fieldComponents={fieldComponents}
             cols={field.cols ?? cols}
+            {...(["group", "repeat"].includes(field.type)
+              ? { childrenCols: field.childrenCols ?? cols }
+              : {})}
             gutter={field.gutter ?? gutter}
           />
         ))}
