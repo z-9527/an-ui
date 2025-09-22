@@ -27,7 +27,7 @@ export interface FormProProps extends FormProps {
   formExtra?: any; // 额外传给组件的参数
 }
 
-export type FormFieldConfig = Omit<FormItemProps, "required"> & {
+export type FormFieldConfig = Omit<FormItemProps, "required" | "children"> & {
   cols?: ColProps;
   fieldComponents?: Record<string, React.FC>;
   gutter?: RowProps["gutter"];
@@ -35,7 +35,6 @@ export type FormFieldConfig = Omit<FormItemProps, "required"> & {
   readonly?: boolean | ((values: any, formExtra: any) => boolean); // 是否只读
   disabled?: boolean | ((values: any, formExtra: any) => boolean); // 是否禁用
   required?: boolean | ((values: any, formExtra: any) => boolean); // 是否必填
-  fieldsConfig?: FormFieldConfig[]; // 子表单配置
 } & (
     | {
         type?: "input" | "search";
@@ -123,10 +122,12 @@ export type FormFieldConfig = Omit<FormItemProps, "required"> & {
     | {
         type: "group";
         title?: React.ReactNode;
+        children?: FormFieldConfig[]; // 子字段配置
         childrenCols?: ColProps;
       }
     | {
         type: "repeat";
+        children?: FormFieldConfig[]; // 子字段配置
         childrenCols?: ColProps;
         title?: React.ReactNode | ((index: number) => React.ReactNode);
         maxLength?: number; // 最大重复数量，数量超过后隐藏新增按钮

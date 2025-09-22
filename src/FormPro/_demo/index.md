@@ -60,6 +60,9 @@
 ### 基础用法
 <demo  title="基础用法" react="./basic.tsx" />
 
+### 分组用法
+<demo  title="分组用法" react="./group.tsx"  :reactFiles="['./group.tsx', './group.less']" description="group有两种使用场景，ui分组和字段分组，group配置name时，会自动生成属性名包裹子字段" />
+
 ## API
 
 ### FormPro
@@ -181,7 +184,7 @@
       <td></td>
     </tr>
     <tr>
-      <td>fieldsConfig</td>
+      <td>children</td>
       <td>group或repeat的表单项配置</td>
       <td><code>FormFieldConfig[]</code></td>
       <td></td>
