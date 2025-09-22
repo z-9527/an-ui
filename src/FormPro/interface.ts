@@ -28,7 +28,13 @@ export interface FormProProps extends FormProps {
   formExtra?: any; // 额外传给组件的参数
 }
 
-export type FormFieldConfig = Omit<FormItemProps, "required" | "children"> & {
+export type FormFieldConfig = Omit<
+  FormItemProps,
+  "required" | "children" | "label"
+> & {
+  label?:
+    | React.ReactNode
+    | ((values: any, formExtra: any, index?: number) => React.ReactNode); // 主要为了支持repeat
   cols?: ColProps;
   fieldComponents?: Record<string, React.FC>;
   gutter?: RowProps["gutter"];

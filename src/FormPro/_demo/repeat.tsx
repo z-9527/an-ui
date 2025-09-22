@@ -39,16 +39,21 @@ export default function Demo() {
       cols: { span: 24 },
       name: "company",
       addButtonProps: { children: "添加公司信息" },
+      className: "my-repeat",
       children: [
         {
           type: "input",
-          label: "公司名称",
           name: "companyName",
+          label(values, formExtra, index) {
+            return index === 0 && "公司名称";
+          },
           required: true,
         },
         {
           type: "input",
-          label: "公司电话",
+          label(values, formExtra, index) {
+            return index === 0 && "公司电话";
+          },
           name: "companyPhone",
           cols: { span: 8 },
         },

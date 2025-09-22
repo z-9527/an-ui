@@ -57,6 +57,7 @@ export default function FormField(props: FormFieldConfig) {
     readonly,
     disabled,
     required: propsRequired,
+    label: propsLabel,
     ...rest
   } = props;
 
@@ -68,6 +69,7 @@ export default function FormField(props: FormFieldConfig) {
   const depValues = props.dependencies?.map(
     (item) => Form.useWatch(item, form), // dependencies只能监听校验状态，但是FormField不会render，需要手动监听一下
   );
+  const label = getValueFunc(propsLabel)(fromValues, formExtra);
 
   if (getValueFunc(hide)(fromValues, formExtra) || !FieldComponent) {
     return null;
@@ -93,7 +95,7 @@ export default function FormField(props: FormFieldConfig) {
 
   return (
     <Col {...cols}>
-      <Form.Item rules={rules} {...rest}>
+      <Form.Item rules={rules} label={label} {...rest}>
         <FieldComponent
           key={JSON.stringify(depValues) + JSON.stringify(formExtra)} // 监听依赖项变化
           disabled={getValueFunc(disabled)(fromValues, formExtra)}
