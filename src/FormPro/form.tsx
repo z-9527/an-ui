@@ -30,7 +30,7 @@ export default function FormPro(props: FormProProps) {
         {fieldsConfig?.map?.((field, index) => (
           <FormField
             {...field}
-            key={`${field.name || field.key} ${index}`}
+            key={field.name || index}
             formExtra={formExtra}
             fieldComponents={fieldComponents}
             cols={field.cols ?? cols}
