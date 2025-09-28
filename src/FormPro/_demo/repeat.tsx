@@ -48,7 +48,7 @@ export default function Demo() {
           label(values, formExtra, index) {
             return index === 0 && "公司名称";
           },
-          required: true,
+          rules: [{ required: true, message: "请输入公司名称" }],
         },
         {
           type: "input",

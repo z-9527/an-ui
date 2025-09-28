@@ -78,7 +78,7 @@ export default function FormField(props: FormFieldConfig) {
   if (getValueFunc(readonly)(fromValues, formExtra)) {
     return (
       <Col {...cols}>
-        <Form.Item rules={rules} {...rest}>
+        <Form.Item rules={rules} label={label} {...rest}>
           <span>{fromValues[rest.name]}</span>
         </Form.Item>
       </Col>
@@ -88,7 +88,12 @@ export default function FormField(props: FormFieldConfig) {
   if (["group", "repeat"].includes(type)) {
     return (
       <Col {...cols}>
-        <FieldComponent formExtra={formExtra} required={required} {...rest} />
+        <FieldComponent
+          formExtra={formExtra}
+          label={label}
+          required={required}
+          {...rest}
+        />
       </Col>
     );
   }

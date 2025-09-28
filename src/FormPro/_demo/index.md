@@ -67,6 +67,9 @@
 ### 动态表单
 <demo  title="动态表单" react="./repeat.tsx"  :reactFiles="['./repeat.tsx', './repeat.less']" description="repeat用于动态生成一组相同的表单项，支持增删操作。样式可自己定制" />
 
+### 表单联动
+<demo  title="表单联动" react="./relative.tsx"  :reactFiles="['./relative.tsx']" description="通过hide、readonly、disabled、required等属性的函数形式，实现表单联动。注意：需要配置dependencies,否则不会触发render" />
+
 ## API
 
 ### FormPro
