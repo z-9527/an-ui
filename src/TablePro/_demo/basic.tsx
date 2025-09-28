@@ -3,6 +3,7 @@ import TablePro, { TableProProps } from "../index";
 import * as services from "./services";
 import { useRef } from "react";
 import { TableProRef } from "../interface";
+import Container from "../../_utils/container";
 
 export default function Demo() {
   const tableRef = useRef<TableProRef>(null);
@@ -67,7 +68,7 @@ export default function Demo() {
   ];
 
   return (
-    <div>
+    <Container>
       <TablePro
         ref={tableRef}
         title={"表格标题"}
@@ -85,6 +86,6 @@ export default function Demo() {
           return services.getTableList(param);
         }}
       />
-    </div>
+    </Container>
   );
 }

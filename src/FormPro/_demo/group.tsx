@@ -1,6 +1,7 @@
 import { Button, Form } from "antd";
 import FormPro, { FormProProps } from "../index";
 import "./group.less";
+import Container from "../../_utils/container";
 
 export default function Demo() {
   const [form] = Form.useForm();
@@ -41,11 +42,11 @@ export default function Demo() {
     });
   }
   return (
-    <div>
+    <Container>
       <FormPro form={form} fieldsConfig={fieldsConfig} cols={{ span: 12 }} />
       <Button type="primary" onClick={onSubmit}>
         提交
       </Button>
-    </div>
+    </Container>
   );
 }
