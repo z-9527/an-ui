@@ -5,7 +5,7 @@
 - 结合Col内置多列布局
 - 配置化表单项（支持多种表单项类型、表单项联动、表单项依赖、表单项自定义渲染）
 - 添加一些表单项默认行为（placeholder、allowClear等）
-- 扩展了部分表单组件功能
+- 扩展了部分表单组件功能（request、lastValue）
 - typescript友好
 
 通过配置项快速生成表单，减少重复代码。
@@ -22,7 +22,9 @@
 ```
 
 ```ts
- {
+// FormFieldConfig[] 对应上面的2、3层结构
+[
+   {
       // 这里是FormItem可接受的props，并在此基础上进行了扩展
       type: "input",
       label: "名称",
@@ -32,6 +34,7 @@
         ...// 这里是表单组件可接受的props，比如InputProps，并在此基础上进行了扩展
       }
   },
+]
 
 ```
 
@@ -69,6 +72,12 @@
 
 ### 表单联动
 <demo  title="表单联动" react="./relative.tsx"  :reactFiles="['./relative.tsx']" description="通过hide、readonly、disabled、required等属性的函数形式，实现表单联动。注意：需要配置dependencies,否则不会触发render" />
+
+### 自定义表单项
+<demo  title="自定义表单项" react="./custom.tsx"  :reactFiles="['./custom.tsx']" description="自定义表单项、自定义表单控件（参考：<a target='_blank' href='https://ant-design.antgroup.com/components/form-cn#form-demo-customized-form-controls'>antd自定义表单控件</a>）" />
+
+### 所有表单项类型
+<demo  title="所有表单项类型" react="./all.tsx"  :reactFiles="['./all.tsx']" description="支持的表单项类型" />
 
 ## API
 

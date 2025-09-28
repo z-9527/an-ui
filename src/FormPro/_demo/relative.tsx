@@ -79,7 +79,7 @@ export default function Demo() {
       templateOptions(values, formExtra) {
         return {
           request() {
-            console.log(123, values);
+            // console.log(123, values);
             if (values.city === "beijing") {
               return Promise.resolve([
                 { label: "海淀区", value: "haidian" },
