@@ -21,11 +21,12 @@ const FIELD_MAP = {
   input: Input,
   search: Input.Search,
   textarea: Input.TextArea,
+  inputNumber: InputNumber,
+  autoComplete: AutoComplete,
   select: Select,
   repeat: Repeat,
   cascader: Cascader,
   checkbox: Checkbox,
-  inputNumber: InputNumber,
   date: DatePicker,
   radio: Radio,
   switch: Switch,
@@ -35,7 +36,6 @@ const FIELD_MAP = {
   custom: Custom,
   upload: Upload,
   group: Group,
-  autoComplete: AutoComplete,
 };
 
 function getValueFunc(func) {
