@@ -15,3 +15,6 @@ export * from "./TablePro/interface";
 
 export { default as DrawerPro } from "./DrawerPro";
 export * from "./DrawerPro/interface";
+
+export { default as DrawerForm } from "./DrawerForm";
+export * from "./DrawerForm/interface";
