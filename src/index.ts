@@ -12,3 +12,6 @@ export * from "./ModalForm/interface";
 
 export { default as TablePro } from "./TablePro";
 export * from "./TablePro/interface";
+
+export { default as DrawerPro } from "./DrawerPro";
+export * from "./DrawerPro/interface";

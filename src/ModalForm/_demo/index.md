@@ -128,7 +128,7 @@
 
 ### ModalForm.ref
 
-<table>
+<table className="table-api">
   <thead>
     <tr>
       <th>属性</th>
