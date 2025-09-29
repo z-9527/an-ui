@@ -73,6 +73,9 @@
 ### 表单联动
 <demo  title="表单联动" react="./relative.tsx"  :reactFiles="['./relative.tsx']" description="通过hide、readonly、disabled、required等属性的函数形式，实现表单联动。注意：需要配置dependencies,否则不会触发render" />
 
+### 远程加载选项
+<demo  title="远程加载选项" react="./request.tsx"  :reactFiles="['./request.tsx']" description="通过templateOptions.request配置接口获取选项。支持request的组件：Select、Cascader、TreeSelect、Radio、Checkbox。组件在初始化时会自动触发请求" />
+
 ### 自定义表单项
 <demo  title="自定义表单项" react="./custom.tsx"  :reactFiles="['./custom.tsx']" description="自定义表单项、自定义表单控件（参考：<a target='_blank' href='https://ant-design.antgroup.com/components/form-cn#form-demo-customized-form-controls'>antd自定义表单控件</a>）" />
 

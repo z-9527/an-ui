@@ -1,6 +1,16 @@
 import request from "../../_utils/request";
 import Mock from "mockjs";
 
+export function getOptions(): any {
+  return request.post(
+    "https://jsonplaceholder.typicode.com/posts",
+    Mock.mock({
+      success: true,
+      [`data|10`]: [{ label: "@cname", value: "@id" }],
+    }),
+  );
+}
+
 export function getCascaderData(): any {
   return request.post(
     "https://jsonplaceholder.typicode.com/posts",
