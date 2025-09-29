@@ -7,7 +7,7 @@ export interface FilterFormProps extends FormProProps {
   searchText?: string;
   clearText?: string;
   collapse?: boolean;
-  onSearch?: (values: any) => unknown;
-  onClear?: (values: any) => unknown;
-  onCollapse?: (collapse: boolean) => unknown;
+  onSearch?: (values: any) => void;
+  onClear?: (values: any) => void;
+  onCollapse?: (collapse: boolean) => void;
 }

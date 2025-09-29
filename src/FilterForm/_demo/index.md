@@ -59,19 +59,19 @@
     <tr>
       <td>onSearch</td>
       <td>搜索回调</td>
-      <td><code>(values: any) =&gt; unknown</code></td>
+      <td><code>(values: any) =&gt; void</code></td>
       <td></td>
     </tr>
     <tr>
       <td>onClear</td>
       <td>清空回调</td>
-      <td><code>(values: any) =&gt; unknown</code></td>
+      <td><code>(values: any) =&gt; void</code></td>
       <td></td>
     </tr>
     <tr>
       <td>onCollapse</td>
       <td>折叠状态变化回调</td>
-      <td><code>(collapse: boolean) =&gt; unknown</code></td>
+      <td><code>(collapse: boolean) =&gt; void</code></td>
       <td></td>
     </tr>
   </tbody>

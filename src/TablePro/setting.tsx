@@ -9,15 +9,15 @@ import ColumnSetting from "./column-setting";
 import { useState } from "react";
 
 interface SettingProps {
-  onRefresh?: () => unknown;
+  onRefresh?: () => void;
   sizeConfig?: {
     size: string;
-    onChange?: (key: string) => unknown;
+    onChange?: (key: string) => void;
   };
   columnConfig?: {
     columns?: any[];
     originColumns?: any[];
-    onChange?: (arr: any) => unknown;
+    onChange?: (arr: any) => void;
   };
 }
 

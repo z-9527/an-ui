@@ -13,22 +13,22 @@ import { useToken } from "./utils";
 interface ColumnSettingProps {
   columns?: any[];
   originColumns?: any[];
-  onChange?: (arr: any) => unknown;
+  onChange?: (arr: any) => void;
 }
 
 interface ColumnListProps {
   list: any[];
   title: string;
   fixed?: boolean | "left" | "right";
-  onChange?: (arr?: any[]) => unknown;
-  adjustPosition?: (index, from, to) => unknown;
+  onChange?: (arr?: any[]) => void;
+  adjustPosition?: (index, from, to) => void;
 }
 interface ColumnItemProps {
   item?: any;
   index?: number;
   fixed?: boolean | "left" | "right";
-  onChange?: () => unknown;
-  adjustPosition?: (index, from, to) => unknown;
+  onChange?: () => void;
+  adjustPosition?: (index, from, to) => void;
 }
 
 const ColumnItem = (props: ColumnItemProps) => {
@@ -95,7 +95,7 @@ const ColumnItem = (props: ColumnItemProps) => {
                   {item.icon}
                 </div>
               </Tooltip>
-            )
+            ),
         )}
       </div>
     </div>
@@ -157,7 +157,7 @@ export default function ColumnSetting(props: ColumnSettingProps) {
   function onColumnsChange(
     _leftList = leftList,
     _list = list,
-    _rightList = rightList
+    _rightList = rightList,
   ) {
     const arr = [
       ..._leftList.map((item) => ({ ...item, fixed: "left" })),

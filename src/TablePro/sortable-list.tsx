@@ -52,7 +52,7 @@ export interface SortableListProps {
   items: Item[];
   useDragOverlay?: boolean;
   itemRender: (item: Item, index) => React.ReactNode;
-  onChange?: (items: Item[]) => unknown;
+  onChange?: (items: Item[]) => void;
 }
 
 function SortableList(props: SortableListProps) {
@@ -72,7 +72,7 @@ function SortableList(props: SortableListProps) {
       activationConstraint: {
         distance: 15,
       },
-    })
+    }),
   );
 
   function getIndex(id: UniqueIdentifier) {
@@ -130,7 +130,7 @@ function SortableList(props: SortableListProps) {
             >
               {activeId ? itemRender(items[activeIndex], activeIndex) : null}
             </DragOverlay>,
-            document.body
+            document.body,
           )
         : null}
     </DndContext>

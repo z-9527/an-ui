@@ -15,9 +15,9 @@ export interface ModalFormProps {
   wrapperCol?: FormProProps["wrapperCol"];
   cols?: FormProProps["cols"];
   initialValues?: FormProProps["initialValues"];
-  onOk?: (values: any, editValues?: any) => Promise<any> | unknown;
+  onOk?: (values: any, editValues?: any) => Promise<any> | void;
   onOpenChange?: (open: boolean) => void;
-  onCancel?: () => unknown;
+  onCancel?: () => void;
 }
 
 export interface ModalFormRef {

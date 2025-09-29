@@ -108,7 +108,7 @@
     <tr>
       <td>onOk</td>
       <td>确定按钮回调，支持异步</td>
-      <td><code>(values: any, editValues?: any) =&gt; Promise&lt;any&gt; | unknown</code></td>
+      <td><code>(values: any, editValues?: any) =&gt; Promise&lt;any&gt; | void</code></td>
       <td></td>
     </tr>
     <tr>
@@ -120,7 +120,7 @@
     <tr>
       <td>onCancel</td>
       <td>取消按钮回调</td>
-      <td><code>() =&gt; unknown</code></td>
+      <td><code>() =&gt; void</code></td>
       <td></td>
     </tr>
   </tbody>
