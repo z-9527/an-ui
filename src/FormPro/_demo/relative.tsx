@@ -43,7 +43,7 @@ export default function Demo() {
       name: "address",
       initialValue: "北京市海淀区",
       dependencies: ["type"],
-      readonly(values, formExtra) {
+      readOnly(values, formExtra) {
         return values?.type === "3";
       },
     },

@@ -38,7 +38,7 @@
 
 ```
 
-``FormItem``主要扩展了4个属性：``hide``、``readonly``、``disabled``、``required``，这4个属性支持布尔值和函数（函数主要是为了支持表单联动），函数的参数是当前表单值和额外传给表单项的参数。
+``FormItem``主要扩展了4个属性：``hide``、``readOnly``、``disabled``、``required``，这4个属性支持布尔值和函数（函数主要是为了支持表单联动），函数的参数是当前表单值和额外传给表单项的参数。
 
 ``templateOptions``主要扩展了``request``属性，支持接口获取options。支持request的组件：``Select``、``Cascader``、``TreeSelect``、``Radio``、``Checkbox``
 
@@ -162,7 +162,7 @@
       <td></td>
     </tr>
     <tr>
-      <td>readonly</td>
+      <td>readOnly</td>
       <td>是否只读</td>
       <td><code>boolean | (values, formExtra) =&gt; boolean</code></td>
       <td></td>

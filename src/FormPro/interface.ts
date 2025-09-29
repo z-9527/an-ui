@@ -39,7 +39,7 @@ export type FormFieldConfig = Omit<
   fieldComponents?: Record<string, React.FC>;
   gutter?: RowProps["gutter"];
   hide?: boolean | ((values: any, formExtra: any) => boolean); // 是否隐藏（不渲染）
-  readonly?: boolean | ((values: any, formExtra: any) => boolean); // 是否只读
+  readOnly?: boolean | ((values: any, formExtra: any) => boolean); // 是否只读
   disabled?: boolean | ((values: any, formExtra: any) => boolean); // 是否禁用
   required?: boolean | ((values: any, formExtra: any) => boolean); // 是否必填
 } & (

@@ -54,7 +54,7 @@ export default function FormField(props: FormFieldConfig) {
     formExtra,
     rules: rulesProps = [],
     hide,
-    readonly,
+    readOnly,
     disabled,
     required: propsRequired,
     label: propsLabel,
@@ -75,7 +75,7 @@ export default function FormField(props: FormFieldConfig) {
     return null;
   }
 
-  if (getValueFunc(readonly)(fromValues, formExtra)) {
+  if (getValueFunc(readOnly)(fromValues, formExtra)) {
     return (
       <Col {...cols}>
         <Form.Item rules={rules} label={label} {...rest}>

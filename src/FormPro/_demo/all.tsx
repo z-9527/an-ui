@@ -154,6 +154,13 @@ export default function Demo() {
       >
         回显
       </Button>
+      <Button
+        onClick={() => {
+          form.resetFields();
+        }}
+      >
+        清空
+      </Button>
     </Container>
   );
 }
