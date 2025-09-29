@@ -1,7 +1,7 @@
 /**
  * demo演示，请勿在业务项目中使用
  */
-import { ConfigProvider } from "antd";
+import { App, ConfigProvider } from "antd";
 import zhCN from "antd/es/locale/zh_CN";
 import { useEffect } from "react";
 
@@ -36,5 +36,9 @@ export default function Container(props: any) {
   useEffect(() => {
     hideTitle(); //隐藏demo子标题，但是保留侧边栏锚点导航
   }, []);
-  return <ConfigProvider locale={zhCN}>{props.children}</ConfigProvider>;
+  return (
+    <ConfigProvider locale={zhCN}>
+      <App>{props.children}</App>
+    </ConfigProvider>
+  );
 }
