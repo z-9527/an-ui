@@ -1,5 +1,5 @@
 import { Button, Form } from "antd";
-import FormPro, { FormProProps } from "../index";
+import { FormPro, FormProProps } from "@an-ui";
 import "./group.less";
 import Container from "../../_utils/container";
 

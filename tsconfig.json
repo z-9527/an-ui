@@ -12,7 +12,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+   "baseUrl": "./",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@an-ui": ["./src/index.ts" ]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

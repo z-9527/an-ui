@@ -1,7 +1,6 @@
 import { Button, Tooltip } from "antd";
 import Container from "../../_utils/container";
-import { FormFieldConfig } from "../../FormPro";
-import ModalForm from "..";
+import { ModalForm, FormFieldConfig } from "@an-ui";
 import { useRef } from "react";
 
 export default function Demo() {

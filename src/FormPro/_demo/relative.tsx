@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button, Form } from "antd";
-import FormPro, { FormProProps } from "../index";
+import { FormPro, FormProProps } from "@an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {

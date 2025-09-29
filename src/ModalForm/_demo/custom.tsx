@@ -1,7 +1,6 @@
 import { Button } from "antd";
 import Container from "../../_utils/container";
-import { FormFieldConfig } from "../../FormPro";
-import ModalForm from "..";
+import { ModalForm, FormFieldConfig } from "@an-ui";
 
 export default function Demo() {
   const fieldsConfig: FormFieldConfig[] = [

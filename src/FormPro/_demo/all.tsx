@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button, Form } from "antd";
-import FormPro, { FormProProps } from "../index";
 import Container from "../../_utils/container";
 import { getCascaderData } from "./services";
+import { FormPro, FormProProps } from "@an-ui";
 
 export default function Demo() {
   const [form] = Form.useForm();

@@ -1,8 +1,7 @@
 import { Button, Divider, Space } from "antd";
-import TablePro, { TableProProps } from "../index";
 import * as services from "./services";
 import { useRef } from "react";
-import { TableProRef } from "../interface";
+import { TablePro, TableProProps, TableProRef } from "@an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {

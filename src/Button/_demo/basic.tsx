@@ -1,4 +1,4 @@
-import Button from "../index";
+import { Button } from "@an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {

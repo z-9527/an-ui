@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button, Form, Input, Select } from "antd";
-import FormPro, { FormProProps } from "../index";
+import { FormPro, FormProProps } from "@an-ui";
 import Container from "../../_utils/container";
 import { useState } from "react";
-import { last } from "lodash-es";
 
 type Currency = "rmb" | "dollar";
 

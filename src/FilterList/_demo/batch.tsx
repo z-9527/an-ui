@@ -1,5 +1,5 @@
 import { Button, Divider, Space } from "antd";
-import FilterList from "..";
+import { FilterList } from "@an-ui";
 import Container from "../../_utils/container";
 import { getTableList } from "../../TablePro/_demo/services";
 import { columns, fieldsConfig } from "./config";

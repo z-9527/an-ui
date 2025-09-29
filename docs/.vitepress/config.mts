@@ -53,5 +53,13 @@ export default defineConfig({
       md.use(vitepressDemoPlugin);
     },
   },
+  vite: {
+    resolve: {
+      alias: {
+         '@': path.resolve(__dirname, '../../src'),
+         '@an-ui': path.resolve(__dirname, '../../src/index.ts'),
+      }
+    }
+  }
 
 })
