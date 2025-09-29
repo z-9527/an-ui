@@ -138,7 +138,7 @@
   <tbody>
     <tr>
       <td>confirm</td>
-      <td>操作前弹窗配置</td>
+      <td>antd Modal.confirm 方法配置</td>
       <td><code>ModalFuncProps</code></td>
       <td></td>
     </tr>
