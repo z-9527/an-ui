@@ -1,9 +1,9 @@
-import React from "react";
 import Button from "../index";
+import Container from "../../_utils/container";
 
 export default function Demo() {
   return (
-    <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+    <Container style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
       <Button type="primary">Primary Button</Button>
       <Button>Default Button</Button>
       <Button type="dashed">Dashed Button</Button>
@@ -15,6 +15,6 @@ export default function Demo() {
       <Button type="primary" loading>
         Loading Button
       </Button>
-    </div>
+    </Container>
   );
 }

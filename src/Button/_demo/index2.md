@@ -9,7 +9,7 @@
 ## API
 
 
-<table tabindex="0">
+<table className="table-api">
   <thead>
     <tr>
       <th>参数</th>
