@@ -11,11 +11,14 @@ import React, {
 } from "react";
 import FilterForm from "../FilterForm";
 import TablePro from "../TablePro";
-import { FilterListProps } from "./interface";
+import { FilterListProps, FilterListPropsRef } from "./interface";
 import "./index.less";
 import { omit } from "lodash-es";
 
-function FilterList(props: FilterListProps, ref: any) {
+function FilterList(
+  props: FilterListProps,
+  ref: React.Ref<FilterListPropsRef>,
+) {
   const {
     className,
     style,
@@ -78,12 +81,12 @@ function FilterList(props: FilterListProps, ref: any) {
   };
 
   function onBatchAction(item: any) {
-    item?.onClick(selectedRowKeys);
+    item?.onClick?.(selectedRowKeys);
     modal.confirm({
       title: "提示",
       ...item.confirm,
       onOk() {
-        return item.onClick?.(selectedRowKeys)?.then((res: any) => {
+        return item.onOk?.(selectedRowKeys)?.then((res: any) => {
           // eslint-disable-next-line @typescript-eslint/no-unused-expressions
           item.completedAction === "refresh"
             ? (() => {
@@ -173,6 +176,7 @@ function FilterList(props: FilterListProps, ref: any) {
                       {...omit(item, [
                         "render",
                         "onClick",
+                        "onOk",
                         "completedAction",
                         "onSuccess",
                         "confirm",

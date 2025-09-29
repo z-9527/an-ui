@@ -35,25 +35,20 @@ export default function Demo() {
           })}
           batchOperations={[
             {
-              onClick: () =>
-                new Promise((resolve) => setTimeout(resolve, 3000)),
               children: "批量删除",
               completedAction: "refresh",
-              onSuccess: () => console.log("成功"),
               icon: <DeleteOutlined />,
               confirm: {
                 title: "删除消息",
                 content: "确认删除选中的预警消息吗",
               },
+              onOk: () => new Promise((resolve) => setTimeout(resolve, 3000)),
+              onSuccess: () => console.log("成功"),
             },
             {
-              onClick: console.log,
               children: "批量删除2",
               icon: <DeleteOutlined />,
-              confirm: {
-                title: "删除消息",
-                content: "确认删除选中的预警消息吗",
-              },
+              onOk: console.log,
             },
             {
               render(keys) {
