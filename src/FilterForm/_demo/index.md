@@ -4,7 +4,7 @@
 
 ## 代码演示
 
-<demo  title="基础用法" react="./basic.tsx" description="对日期范围的值进行了处理，默认为选择当天的0点到23.59.59点" />
+<demo  title="基础用法" react="./basic.tsx" description="对日期范围的值进行了处理：当没有设置时分秒时默认起始时间为0点，结束时间为23:59:59" />
 
 ## API
 

@@ -4,6 +4,7 @@
 import { App, ConfigProvider } from "antd";
 import zhCN from "antd/es/locale/zh_CN";
 import { useEffect } from "react";
+import "dayjs/locale/zh-cn";
 
 function getNodesBetween(parent, startNode, endNode) {
   const nodes: HTMLDivElement[] = [];
