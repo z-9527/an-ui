@@ -3,13 +3,22 @@ import { vitepressDemoPlugin } from 'vitepress-demo-plugin';
 import path from 'path'
 import fs from 'fs'
 
+function getFirstTitle(mdPath: string) {
+  if (!fs.existsSync(mdPath)) return '';
+  const content = fs.readFileSync(mdPath, 'utf-8');
+  const match = content.match(/^#\s+(.+)$/m);
+  return match ? match[1] : '';
+}
+
 function generateSidebarConfig() {
   const items: any = []
   const srcPath = path.join(__dirname, '../../src')
   fs.readdirSync(srcPath).forEach(component => {
     const stat = fs.statSync(path.join(srcPath, component))
-    if (stat.isDirectory() && fs.existsSync(path.join(srcPath, component, '_demo', 'index.md'))) {
-      items.push({ text: component, link: `/${component}/_demo/` })
+    const demoMdPath = path.join(srcPath, component, '_demo', 'index.md')
+    if (stat.isDirectory() && fs.existsSync(demoMdPath)) {
+       const title = `${component}  ${getFirstTitle(demoMdPath)}`
+      items.push({ text: title, link: `/${component}/_demo/` })
     }
   })
   return items
