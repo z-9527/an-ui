@@ -14,7 +14,7 @@
 
 ## API
 
-完全继承[FormPro](../../FormPro/_demo/)和antd的[Drawer](https://ant-design.antgroup.com/components/drawer-cn#api)的api
+完全继承[FormPro](../../FormPro/_demo/)和[DrawerPro](../../DrawerPro/_demo/)的api
 
 
 <table className="table-api">
