@@ -26,6 +26,7 @@ export interface FormProProps extends FormProps {
   fieldsConfig: FormFieldConfig[];
   fieldComponents?: Record<string, React.FC>;
   formExtra?: any; // 额外传给组件的参数
+  readOnly?: boolean;
 }
 
 export type RelativeParams = [values: any, formExtra: any, index: number];

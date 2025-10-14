@@ -128,6 +128,12 @@
       <td><code>any</code></td>
       <td></td>
     </tr>
+    <tr>
+      <td>readOnly</td>
+      <td>是否只读，优先级小于表单项的readOnly</td>
+      <td><code>boolean</code></td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 

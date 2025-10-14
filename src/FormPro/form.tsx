@@ -16,6 +16,7 @@ export default function FormPro(props: FormProProps) {
     form,
     fieldComponents,
     children,
+    readOnly,
     ...rest
   } = props;
 
@@ -38,6 +39,7 @@ export default function FormPro(props: FormProProps) {
               ? { childrenCols: field.childrenCols ?? cols }
               : {})}
             gutter={field.gutter ?? gutter}
+            readOnly={field.readOnly ?? readOnly}
           />
         ))}
       </Row>
