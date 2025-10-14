@@ -161,25 +161,25 @@
     <tr>
       <td>hide</td>
       <td>是否隐藏（不渲染）</td>
-      <td><code>boolean | (values, formExtra) =&gt; boolean</code></td>
+      <td><code>boolean | (values, formExtra, index) =&gt; boolean</code></td>
       <td></td>
     </tr>
     <tr>
       <td>readOnly</td>
       <td>是否只读</td>
-      <td><code>boolean | (values, formExtra) =&gt; boolean</code></td>
+      <td><code>boolean | (values, formExtra, index) =&gt; boolean</code></td>
       <td></td>
     </tr>
     <tr>
       <td>disabled</td>
       <td>是否禁用</td>
-      <td><code>boolean | (values, formExtra) =&gt; boolean</code></td>
+      <td><code>boolean | (values, formExtra, index) =&gt; boolean</code></td>
       <td></td>
     </tr>
     <tr>
       <td>required</td>
       <td>是否必填</td>
-      <td><code>boolean | (values, formExtra) =&gt; boolean</code></td>
+      <td><code>boolean | (values, formExtra, index) =&gt; boolean</code></td>
       <td></td>
     </tr>
     <tr>

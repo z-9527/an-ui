@@ -2,7 +2,6 @@ import { Button, Col, Form, Row } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 import classnames from "classnames";
 import FormField from "../form-field";
-import { cloneDeep } from "lodash-es";
 
 export default function Repeat(props: any) {
   const {
@@ -58,20 +57,16 @@ export default function Repeat(props: any) {
                 </div>
                 <Row gutter={gutter} className="form-repeat-item-rows">
                   {children?.map?.((item) => {
-                    const cloneItem = cloneDeep(item);
-                    if (typeof cloneItem.label === "function") {
-                      const func = cloneItem.label;
-                      cloneItem.label = (...args) => func(...args, i);
-                    }
                     const pathName = Array.isArray(name)
-                      ? name.concat(cloneItem.name)
-                      : [name].concat(cloneItem.name);
+                      ? name.concat(item.name)
+                      : [name].concat(item.name);
                     return (
                       <FormField
                         cols={childrenCols}
                         formExtra={formExtra}
                         {...restField}
-                        {...cloneItem}
+                        {...item}
+                        index={i}
                         key={pathName}
                         name={pathName}
                       />

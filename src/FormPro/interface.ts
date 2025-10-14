@@ -28,102 +28,104 @@ export interface FormProProps extends FormProps {
   formExtra?: any; // 额外传给组件的参数
 }
 
+export type RelativeParams = [values: any, formExtra: any, index: number];
+
 export type FormFieldConfig = Omit<
   FormItemProps,
   "required" | "children" | "label"
 > & {
-  label?:
-    | React.ReactNode
-    | ((values: any, formExtra: any, index?: number) => React.ReactNode); // 主要为了支持repeat
   cols?: ColProps;
   fieldComponents?: Record<string, React.FC>;
   gutter?: RowProps["gutter"];
-  hide?: boolean | ((values: any, formExtra: any) => boolean); // 是否隐藏（不渲染）
-  readOnly?: boolean | ((values: any, formExtra: any) => boolean); // 是否只读
-  disabled?: boolean | ((values: any, formExtra: any) => boolean); // 是否禁用
-  required?: boolean | ((values: any, formExtra: any) => boolean); // 是否必填
+  label?: React.ReactNode | ((...args: RelativeParams) => React.ReactNode); // 主要为了支持repeat
+  hide?: boolean | ((...args: RelativeParams) => boolean); // 是否隐藏（不渲染）
+  readOnly?: boolean | ((...args: RelativeParams) => boolean); // 是否只读
+  disabled?: boolean | ((...args: RelativeParams) => boolean); // 是否禁用
+  required?: boolean | ((...args: RelativeParams) => boolean); // 是否必填
 } & (
     | {
         type?: "input" | "search";
         templateOptions?:
           | InputProps
-          | ((values: any, formExtra: any) => InputProps);
+          | ((...args: RelativeParams) => InputProps);
       }
     | {
         type: "textarea";
-        templateOptions?: TextAreaProps | (() => TextAreaProps);
+        templateOptions?:
+          | TextAreaProps
+          | ((...args: RelativeParams) => TextAreaProps);
       }
     | {
         type: "select";
         templateOptions?:
           | SelectProps
-          | ((values: any, formExtra: any) => SelectProps);
+          | ((...args: RelativeParams) => SelectProps);
       }
     | {
         type: "cascader";
         templateOptions?:
           | CascaderProps
-          | ((values: any, formExtra: any) => CascaderProps);
+          | ((...args: RelativeParams) => CascaderProps);
       }
     | {
         type: "checkbox";
         templateOptions?:
           | CheckboxProps
-          | ((values: any, formExtra: any) => CheckboxProps);
+          | ((...args: RelativeParams) => CheckboxProps);
       }
     | {
         type: "inputNumber";
         templateOptions?:
           | InputNumberProps
-          | ((values: any, formExtra: any) => InputNumberProps);
+          | ((...args: RelativeParams) => InputNumberProps);
       }
     | {
         type: "date";
         templateOptions?:
           | DatePickerProps
-          | ((values: any, formExtra: any) => DatePickerProps);
+          | ((...args: RelativeParams) => DatePickerProps);
       }
     | {
         type: "radio";
         templateOptions?:
           | RadioProps
-          | ((values: any, formExtra: any) => RadioProps);
+          | ((...args: RelativeParams) => RadioProps);
       }
     | {
         type: "switch";
         templateOptions?:
           | SwitchProps
-          | ((values: any, formExtra: any) => SwitchProps);
+          | ((...args: RelativeParams) => SwitchProps);
       }
     | {
         type: "time";
         templateOptions?:
           | TimePickerProps
-          | ((values: any, formExtra: any) => TimePickerProps);
+          | ((...args: RelativeParams) => TimePickerProps);
       }
     | {
         type: "treeSelect";
         templateOptions?:
           | TreeSelectProps
-          | ((values: any, formExtra: any) => TreeSelectProps);
+          | ((...args: RelativeParams) => TreeSelectProps);
       }
     | {
         type: "color";
         templateOptions?:
           | ColorPickerProps
-          | ((values: any, formExtra: any) => ColorPickerProps);
+          | ((...args: RelativeParams) => ColorPickerProps);
       }
     | {
         type: "upload";
         templateOptions?:
           | UploadProps
-          | ((values: any, formExtra: any) => UploadProps);
+          | ((...args: RelativeParams) => UploadProps);
       }
     | {
         type: "autoComplete";
         templateOptions?:
           | AutoCompleteProps
-          | ((values: any, formExtra: any) => AutoCompleteProps);
+          | ((...args: RelativeParams) => AutoCompleteProps);
       }
     | { type: "custom"; templateOptions?: { children?: React.ReactNode } }
     | {

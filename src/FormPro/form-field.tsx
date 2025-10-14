@@ -49,33 +49,39 @@ export default function FormField(props: FormFieldConfig) {
   const {
     type = "input",
     cols,
-    templateOptions = {},
+    templateOptions: propsTemplateOptions,
     fieldComponents,
     formExtra,
     rules: rulesProps = [],
-    hide,
-    readOnly,
-    disabled,
+    hide: propsHide,
+    readOnly: propsReadOnly,
+    disabled: propsDisabled,
     required: propsRequired,
     label: propsLabel,
+    index,
     ...rest
   } = props;
 
   const FieldComponent: any = { ...FIELD_MAP, ...fieldComponents }[type];
   const form = Form.useFormInstance();
   const fromValues = form.getFieldsValue(true);
-  const required = getValueFunc(propsRequired)(fromValues, formExtra);
+  const relativeParams = [fromValues, formExtra, index];
+  const hide = getValueFunc(propsHide)(...relativeParams);
+  const readOnly = getValueFunc(propsReadOnly)(...relativeParams);
+  const disabled = getValueFunc(propsDisabled)(...relativeParams);
+  const required = getValueFunc(propsRequired)(...relativeParams);
+  const label = getValueFunc(propsLabel)(...relativeParams);
+  const templateOptions = getValueFunc(propsTemplateOptions)(...relativeParams);
   const rules = required ? [{ required: true }, ...rulesProps] : rulesProps;
   const depValues = props.dependencies?.map(
     (item) => Form.useWatch(item, form), // dependencies只能监听校验状态，但是FormField不会render，需要手动监听一下
   );
-  const label = getValueFunc(propsLabel)(fromValues, formExtra);
 
-  if (getValueFunc(hide)(fromValues, formExtra) || !FieldComponent) {
+  if (hide || !FieldComponent) {
     return null;
   }
 
-  if (getValueFunc(readOnly)(fromValues, formExtra)) {
+  if (readOnly) {
     return (
       <Col {...cols}>
         <Form.Item rules={rules} label={label} {...rest}>
@@ -103,8 +109,8 @@ export default function FormField(props: FormFieldConfig) {
       <Form.Item rules={rules} label={label} {...rest}>
         <FieldComponent
           key={JSON.stringify(depValues) + JSON.stringify(formExtra)} // 监听依赖项变化
-          disabled={getValueFunc(disabled)(fromValues, formExtra)}
-          {...getValueFunc(templateOptions)(fromValues, formExtra)}
+          disabled={disabled}
+          {...templateOptions}
         />
       </Form.Item>
     </Col>
