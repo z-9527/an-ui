@@ -18,3 +18,6 @@ export * from "./DrawerPro/interface";
 
 export { default as DrawerForm } from "./DrawerForm";
 export * from "./DrawerForm/interface";
+
+export { default as DescriptionsPro } from "./DescriptionsPro";
+export * from "./DescriptionsPro/interface";
