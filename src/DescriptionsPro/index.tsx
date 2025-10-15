@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { Descriptions, Typography } from "antd";
 import { get } from "lodash-es";
 import dayjs from "dayjs";
+import FileListView from "@/FileListView";
 import "./index.less";
 
 function getValueFunc(func) {
@@ -74,6 +75,9 @@ export default function DescriptionsPro(props: DescriptionsProProps) {
       return dayjs(value).format(
         typeof item.date === "string" ? item.date : "YYYY-MM-DD HH:mm:ss",
       );
+    }
+    if (item.type === "file") {
+      return <FileListView files={value} />;
     }
     return value;
   }

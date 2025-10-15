@@ -114,8 +114,8 @@
     </tr>
     <tr>
       <td>type</td>
-      <td>自定义类型（如 custom）</td>
-      <td><code>"custom"</code></td>
+      <td>类型</td>
+      <td><code>"custom" | "file"</code></td>
       <td></td>
     </tr>
     <tr>

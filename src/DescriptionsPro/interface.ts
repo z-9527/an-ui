@@ -21,7 +21,7 @@ export interface DescriptionsProItem
   title?: React.ReactNode | ((data: any) => React.ReactNode);
   date?: boolean | string;
   ellipsis?: ParagraphPropsType["ellipsis"];
-  type?: "custom";
+  type?: "custom" | "file";
   children?: React.ReactNode | ((...args: RelativeParams) => React.ReactNode);
   render?: (...args: RelativeParams) => React.ReactNode;
   format?: (...args: RelativeParams) => string;

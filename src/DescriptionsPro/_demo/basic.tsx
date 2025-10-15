@@ -10,6 +10,7 @@ export default function Demo() {
     { label: "日期", name: "date", date: true },
     { label: "备注", name: "remark", ellipsis: true },
     { label: "地址", name: "address" },
+    { label: "文件列表", name: "files", type: "file", span: 3 },
     {
       label: "自定义render",
       name: "address",
@@ -44,6 +45,16 @@ export default function Demo() {
           wechat: "zhangsanwx",
           telephone: "010-88888888",
           dynamic: "动态内容",
+          files: [
+            {
+              url: "https://dummyimage.com/120x120/1677ff/fff.png",
+              size: 12345,
+            },
+            {
+              url: "https://dummyimage.com/120x120/faad14/fff.png",
+              size: 23456,
+            },
+          ],
         }}
       />
     </Container>

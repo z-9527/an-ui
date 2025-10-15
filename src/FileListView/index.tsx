@@ -119,7 +119,7 @@ export default function FileListView(props: FileListViewProps) {
           },
           imageRender: (_, info) => {
             const { current } = info;
-            const node = fileList[current];
+            const node = fileList[current] || {};
             return (
               <>
                 {showDownload && (
