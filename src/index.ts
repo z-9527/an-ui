@@ -21,3 +21,6 @@ export * from "./DrawerForm/interface";
 
 export { default as DescriptionsPro } from "./DescriptionsPro";
 export * from "./DescriptionsPro/interface";
+
+export { default as FileListView } from "./FileListView";
+export * from "./FileListView/interface";
