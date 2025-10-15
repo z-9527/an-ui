@@ -6,18 +6,11 @@ export type UploadProps = AntdUploadProps & {
   uploadText?: string;
 };
 
-function getCookie(name: string) {
-  const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)"));
-  if (match) return match[2];
-}
-
 export default function Upload(props: UploadProps) {
   const {
     uploadText = "上传",
     listType = "text",
-    maxCount = Infinity,
     value = [],
-    headers,
     onChange,
     ...rest
   } = props;
@@ -32,10 +25,8 @@ export default function Upload(props: UploadProps) {
   return (
     <AntdUpload
       listType={listType}
-      maxCount={maxCount}
       fileList={value}
       onChange={onUploadChange}
-      headers={{ hcsrf: getCookie("ccsrf"), ...headers }}
       {...rest}
     >
       {["text", "picture"].includes(listType) && (
