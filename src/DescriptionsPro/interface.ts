@@ -10,6 +10,7 @@ export interface DescriptionsProProps extends DescriptionsProps {
   data?: any;
   config: DescriptionsProItem[];
   emptyColumnValue?: string;
+  labelWidth?: React.CSSProperties["width"];
 }
 export interface DescriptionsProItem
   extends Omit<DescriptionsItemProps, "children"> {

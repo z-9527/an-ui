@@ -4,7 +4,7 @@
 
 ## 代码演示
 
-<demo  title="混合语法 DEMO" react="./basic.tsx" />
+<demo  title="基本用法" description="组件会将config以title和custom进行分组" react="./basic.tsx" />
 
 ## API
 完全继承[Descriptions](https://ant-design.antgroup.com/components/descriptions-cn#descriptions)的api，在此基础上进行了以下扩展
@@ -50,6 +50,12 @@
       <td><code>string</code></td>
       <td></td>
     </tr>
+     <tr>
+      <td>labelWidth</td>
+      <td>有border时label宽度</td>
+      <td><code>React.CSSProperties["width"]</code></td>
+      <td>120</td>
+    </tr>
   </tbody>
 </table>
 
@@ -78,7 +84,7 @@
     </tr>
     <tr>
       <td>name</td>
-      <td>字段名</td>
+      <td>字段名,支持lodash的get方式，如a.b.c</td>
       <td><code>string</code></td>
       <td></td>
     </tr>

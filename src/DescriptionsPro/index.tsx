@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { Descriptions, Typography } from "antd";
 import { get } from "lodash-es";
 import dayjs from "dayjs";
+import "./index.less";
 
 function getValueFunc(func) {
   if (typeof func === "function") {
@@ -13,8 +14,17 @@ function getValueFunc(func) {
 }
 
 export default function DescriptionsPro(props: DescriptionsProProps) {
-  const { className, style, data, config, emptyColumnValue, title, ...rest } =
-    props;
+  const {
+    className,
+    style,
+    data,
+    config,
+    emptyColumnValue,
+    title,
+    labelWidth = 120,
+    size = "middle",
+    ...rest
+  } = props;
   // 通过title,custom进行分组
   const groups: any[] = useMemo(() => {
     if (!Array.isArray(config)) {
@@ -78,6 +88,10 @@ export default function DescriptionsPro(props: DescriptionsProProps) {
     }
     return {
       ...item,
+      labelStyle: {
+        width: rest.bordered ? labelWidth : "auto",
+        ...item.labelStyle,
+      },
       children: getChildren(item, value, data) ?? emptyColumnValue,
     };
   }
@@ -92,6 +106,7 @@ export default function DescriptionsPro(props: DescriptionsProProps) {
             <Descriptions
               title={index === 0 ? title || group.title : group.title}
               items={group.children}
+              size={size}
               {...rest}
             />
           )}
