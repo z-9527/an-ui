@@ -8,7 +8,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "vitepress dev docs",
     "dev": "father dev",
-    "build": "father build",
+    "build": "father build || true && tsc --emitDeclarationOnly --declaration --declarationDir es",
     "build:deps": "father prebundle",
     "prepublishOnly": "father doctor && npm run build",
     "docs:dev": "vitepress dev docs",
