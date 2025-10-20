@@ -24,3 +24,6 @@ export * from "./DescriptionsPro/interface";
 
 export { default as FileListView } from "./FileListView";
 export * from "./FileListView/interface";
+
+export { default as EditableTable } from "./EditableTable";
+export * from "./EditableTable/interface";
