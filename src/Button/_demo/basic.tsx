@@ -1,10 +1,10 @@
-import { Button } from "@an-ui";
+// import { Button } from "@an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {
   return (
     <Container>
-      <Button type="primary">Primary Button</Button>
+      {/* <Button type="primary">Primary Button</Button>
       <Button>Default Button</Button>
       <Button type="dashed">Dashed Button</Button>
       <Button type="text">Text Button</Button>
@@ -14,7 +14,7 @@ export default function Demo() {
       </Button>
       <Button type="primary" loading>
         Loading Button
-      </Button>
+      </Button> */}
     </Container>
   );
 }
