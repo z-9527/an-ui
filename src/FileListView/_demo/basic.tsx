@@ -1,4 +1,4 @@
-import { FileListView } from "@an-ui";
+import { FileListView } from "@an/an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {

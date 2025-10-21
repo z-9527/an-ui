@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button, Form, Input, Select } from "antd";
-import { FormPro, FormProProps } from "@an-ui";
+import { FormPro, FormProProps } from "@an/an-ui";
 import Container from "../../_utils/container";
 import { useState } from "react";
 

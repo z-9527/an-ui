@@ -1,4 +1,4 @@
-import { DescriptionsPro, DescriptionsProItem } from "@an-ui";
+import { DescriptionsPro, DescriptionsProItem } from "@an/an-ui";
 import Container from "../../_utils/container";
 
 export default function Demo() {

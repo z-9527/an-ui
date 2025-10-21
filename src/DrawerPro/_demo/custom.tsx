@@ -1,5 +1,5 @@
 import Container from "@/_utils/container";
-import { DrawerPro } from "@an-ui";
+import { DrawerPro } from "@an/an-ui";
 import { Button } from "antd";
 
 export default function Demo() {

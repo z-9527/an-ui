@@ -1,6 +1,6 @@
 import { Form } from "antd";
 import Container from "../../_utils/container";
-import { FilterForm, FormFieldConfig } from "@an-ui";
+import { FilterForm, FormFieldConfig } from "@an/an-ui";
 
 export default function Demo() {
   const [form] = Form.useForm();

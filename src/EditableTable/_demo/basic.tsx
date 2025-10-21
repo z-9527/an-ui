@@ -1,4 +1,4 @@
-import { EditableTable, EditableTableColumnType } from "@an-ui";
+import { EditableTable, EditableTableColumnType } from "@an/an-ui";
 import Container from "../../_utils/container";
 import { Button, Divider, Space } from "antd";
 import { useState } from "react";

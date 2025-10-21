@@ -1,4 +1,4 @@
-import { DrawerForm, FormFieldConfig } from "@an-ui";
+import { DrawerForm, FormFieldConfig } from "@an/an-ui";
 import Container from "../../_utils/container";
 import { Button } from "antd";
 

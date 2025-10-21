@@ -2,7 +2,7 @@
 import { Button, Form } from "antd";
 import Container from "../../_utils/container";
 import { getCascaderData } from "./services";
-import { FormPro, FormProProps } from "@an-ui";
+import { FormPro, FormProProps } from "@an/an-ui";
 
 export default function Demo() {
   const [form] = Form.useForm();

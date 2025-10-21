@@ -58,7 +58,7 @@ export default defineConfig({
     resolve: {
       alias: {
          '@': path.resolve(__dirname, '../../src'),
-         '@an-ui': path.resolve(__dirname, '../../src/index.ts'),
+         '@an/an-ui': path.resolve(__dirname, '../../src/index.ts'),
       }
     }
   }

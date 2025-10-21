@@ -16,7 +16,7 @@
    "baseUrl": "./",
     "paths": {
       "@/*": ["./src/*"],
-      "@an-ui": ["./src/index.ts" ]
+      "@an/an-ui": ["./src/index.ts" ]
     }
   },
   "include": ["src/**/*", "types/**/*"],
