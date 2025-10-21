@@ -30,6 +30,7 @@ export default defineConfig({
   title: '公共组件库',
   description: '基于antd封住的公共组件库',
   outDir: '../dist-docs',
+  base: '/an-ui', // 静态资源路径前缀
   srcDir: '../src',
   themeConfig: {
     nav: [
